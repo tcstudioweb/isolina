@@ -482,13 +482,23 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 @media (max-width: 960px) {
-  .portada { padding-top: 38svh; }
-  .portada__velo { background: linear-gradient(0deg, rgb(12 30 21 / 0.96) 0%, rgb(12 30 21 / 0.82) 45%, rgb(12 30 21 / 0.25) 75%, rgb(12 30 21 / 0.1) 100%); }
-  .portada__grid { grid-template-columns: 1fr; }
-  .pase__foto img { object-position: center top; transform-origin: 50% 20%; }
-  .portada__lado { position: absolute; top: 18px; right: var(--margen); width: auto; }
-  .sello { width: 96px; height: 96px; }
+  /* celular y tablet: la foto completa arriba y el texto debajo, sin taparla */
+  .portada { display: block; min-height: 0; padding: 0 0 clamp(32px, 6vh, 48px); }
+  .pase { position: relative; inset: auto; z-index: 0; width: 100%; aspect-ratio: 4 / 5; max-height: 72svh; overflow: hidden; }
+  .pase::after { content: ""; position: absolute; inset: auto 0 0; height: 28%; z-index: 1; background: linear-gradient(to bottom, rgb(18 59 42 / 0), var(--verde)); pointer-events: none; }
+  .pase__foto img { transform-origin: 50% 50%; }
+  .pase__foto.is-on img { animation-name: acerca-suave; }
+  @keyframes acerca-suave { from { scale: 1; } to { scale: 1.05; } }
+  .portada__velo { display: none; }
+  .portada__grid { grid-template-columns: 1fr; position: relative; z-index: 1; margin-top: -40px; }
+  .portada__lado { position: absolute; bottom: calc(100% + 4px); right: 4px; width: auto; }
+  .sello { overflow: visible; }
+  .sello { width: 92px; height: 92px; }
   .pase__nav { display: none; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .pase { aspect-ratio: 16 / 10; }
+}
 }
 @media (max-width: 640px) {
   .portada__lead { font-size: 1rem; margin-top: 14px; }
