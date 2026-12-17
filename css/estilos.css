@@ -117,7 +117,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pase__foto.is-on { opacity: 1; }
 .pase__foto img { width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 45%; }
 .pase__foto.is-on img { animation: acerca 9s linear both; }
-@keyframes acerca { from { scale: 1.02; } to { scale: 1.1; } }
+@keyframes acerca { from { scale: 1; } to { scale: 1.05; } }
 .portada__velo { position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(90deg, rgb(12 34 24 / 0.9) 0%, rgb(12 34 24 / 0.72) 34%, rgb(12 34 24 / 0.15) 66%, rgb(12 34 24 / 0.05) 100%),
   linear-gradient(0deg, rgb(12 26 19 / 0.75) 0%, transparent 45%); }
