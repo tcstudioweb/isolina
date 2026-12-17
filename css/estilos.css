@@ -485,6 +485,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .portada { padding-top: 38svh; }
   .portada__velo { background: linear-gradient(0deg, rgb(12 30 21 / 0.96) 0%, rgb(12 30 21 / 0.82) 45%, rgb(12 30 21 / 0.25) 75%, rgb(12 30 21 / 0.1) 100%); }
   .portada__grid { grid-template-columns: 1fr; }
+  .pase__foto img { object-position: center top; transform-origin: 50% 20%; }
   .portada__lado { position: absolute; top: 18px; right: var(--margen); width: auto; }
   .sello { width: 96px; height: 96px; }
   .pase__nav { display: none; }
